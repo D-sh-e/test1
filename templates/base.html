@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href={% static "css/base.css" %}>
+    {% block style %}{% endblock style %}
+    <title>Задание</title>
+</head>
+<body>
+    <header>
+        <nav>
+            {% if not request.COOKIES.jwt_token %}
+            <a href="{% url "main:registration" %}">Регистрация</a>
+            <a href="{% url "main:login" %}">Вход</a>
+            {% endif %}
+            {% if request.COOKIES.jwt_token %}
+            <a href="{% url "main:edit_profile" %}">Редактировать профиль</a>
+            <a href="{% url "main:page1" %}">Страница 1</a>
+            <a href="{% url "main:page2" %}">Страница 2</a>
+            <a onclick="logout()">Выход</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main> 
+{% block content %}{% endblock content %}
+
+    </main> 
+    
+
+    <script type="text/javascript" type="text/javascript"src="{% static 'js/script.js' %}"></script>
+
+    {% block script %}
+    {% endblock script %}
+</body>
+</html>
